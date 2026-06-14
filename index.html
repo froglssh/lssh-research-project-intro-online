@@ -16,7 +16,7 @@
     --text-muted: #95b8a8;
     --gold: #b7a94f;
     --sidebar-w: 210px;
-    --header-h: 60px;
+    --header-h: 72px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -47,17 +47,19 @@
     font-size: 26px; line-height: 1;
   }
   header .logo-text {
-    font-size: 15px; font-weight: 700;
+    font-size: 17px; font-weight: 700;
     color: var(--accent);
     letter-spacing: 1px;
   }
   header .logo-sub {
-    font-size: 11px; color: var(--text-muted);
+    font-size: 12px; color: var(--text-muted);
   }
   header .header-title {
     flex: 1; text-align: center;
-    font-size: 14px; color: var(--text-muted);
+    font-size: 16px; color: var(--text);
+    font-weight: 600;
     letter-spacing: 2px;
+    line-height: 1.5;
   }
   header .page-indicator {
     font-size: 12px; color: var(--text-muted);
@@ -119,7 +121,7 @@
   /* ── SLIDES ── */
   .slide {
     margin: 0 auto 32px;
-    max-width: 960px;
+    max-width: 720px;
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 8px 40px rgba(0,0,0,0.5);
@@ -272,24 +274,6 @@
   #lightbox-caption {
     color: var(--text-muted); font-size: 13px;
     letter-spacing: 1px;
-  }
-
-  /* ── SEARCH / FILTER ── */
-  .search-bar {
-    max-width: 960px;
-    margin: 0 auto 32px;
-    display: flex; gap: 12px; align-items: center;
-  }
-  .search-bar input {
-    flex: 1;
-    background: var(--bg2);
-    border: 1px solid rgba(64,145,108,0.4);
-    color: var(--text);
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.2s;
   }
   .search-bar input:focus { border-color: var(--accent); }
   .search-bar input::placeholder { color: var(--text-muted); }
@@ -459,13 +443,27 @@
 <!-- HEADER -->
 <header>
   <div class="logo">
-    <span class="logo-leaf">🌿</span>
+    <img src="data:image/png;base64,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"
+         alt="麗山高中校徽" width="52" height="52"
+         style="flex-shrink:0;border-radius:50%;object-fit:cover;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.4));background:white;"/>
     <div>
       <div class="logo-text">麗山高中</div>
       <div class="logo-sub">臺北市內湖區立麗山高中</div>
     </div>
   </div>
-  <div class="header-title">研方與專題研究簡介 115學年度　｜　生物科 林獻升 老師製作</div>
+  <div class="header-title">
+    <div>研方與專題研究簡介　｜　生物科 林獻升 老師製作</div>
+    <div style="font-size:14px; margin-top:5px; font-weight:500;">
+      <span style="color:var(--text-muted);">更多資訊請點選 →</span>
+      <a href="https://sites.google.com/lssh.tp.edu.tw/biology/%E9%A6%96%E9%A0%81"
+         target="_blank" rel="noopener"
+         style="color:var(--accent); text-decoration:none; letter-spacing:0.5px; transition:color 0.2s; font-weight:700;"
+         onmouseover="this.style.color='#74c69d'; this.style.textDecoration='underline';"
+         onmouseout="this.style.color='var(--accent)'; this.style.textDecoration='none';">
+        🔗 麗山高中生物科官方網站
+      </a>
+    </div>
+  </div>
   <div class="page-indicator" id="page-indicator">P.1 / 60</div>
   <!-- ZOOM CONTROLS -->
   <div class="zoom-controls">
@@ -502,9 +500,6 @@
 
 <!-- MAIN -->
 <main id="main">
-  <div class="search-bar">
-    <input type="text" id="search-input" placeholder="🔍 搜尋頁面標題…" />
-  </div>
   
     <div class="slide section-start" id="section-1" data-title="麗山高中研方與專題研究簡介">
       <div class="slide-inner">
@@ -1245,23 +1240,13 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') { if (currentLbPage < 60) openLightbox(currentLbPage + 1); }
 });
 
-// ── Search / filter ──
-document.getElementById('search-input').addEventListener('input', function() {
-  const q = this.value.trim().toLowerCase();
-  slides.forEach(s => {
-    const title = (s.getAttribute('data-title') || '').toLowerCase();
-    const cap = (s.querySelector('.page-num') || {}).textContent || '';
-    const match = !q || title.includes(q) || cap.toLowerCase().includes(q);
-    s.style.display = match ? '' : 'none';
-  });
-});
 
 // ── ZOOM CONTROLS ──
 const BASE_WIDTH = 960;    // default max-width in px
 const ZOOM_STEP  = 0.1;
 const ZOOM_MIN   = 0.4;
 const ZOOM_MAX   = 1.6;
-let zoomLevel = 1.0;
+let zoomLevel = 0.75;   // 預設 75% = 720px
 
 function applyZoom() {
   const w = Math.round(BASE_WIDTH * zoomLevel);
